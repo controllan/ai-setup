@@ -20,3 +20,4 @@ Committed specs and plans: compact doc style — caveman ultra + Simplified Tech
 
 KISS; never assume (ask instead); minimal-but-extensible; 2+ replica scalability
 (<5s startup, no state lost on crash); no artificial delays; living documentation; best practices.
+GitHub Actions workflows always use `runs-on: self-hosted`, never GitHub-hosted runners (exception: explicit user override).
