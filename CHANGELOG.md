@@ -9,6 +9,8 @@ the newest version listed here.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-15
+
 ### Breaking
 
 - OpenCode 2 native config: `providers`, `agents`, `plugins`, `mcp.servers`,
@@ -21,6 +23,9 @@ the newest version listed here.
 - `opencode/merge-config.py`: V1→V2 config normalization + deep merge; preserves
   live-only providers and agents, drops caveman plugin entries.
 - `opencode/AGENTS.template.md`: global caveman rules template, seeded on fresh installs.
+- `golem-plugin` skill: plugin API boundaries, `plugintest`, launcher local
+  loop, pin/bump for `controllan/golem-*` plugin repos from
+  `golem-plugin-template`.
 
 ### Changed
 
@@ -28,6 +33,13 @@ the newest version listed here.
 - Updater and INSTALL verify V2 shape, plugin list, and agent discovery.
 - SonarQube token file created during install; missing file no longer logs a
   warning.
+- GitHub Actions workflows now always `runs-on: self-hosted` (never
+  GitHub-hosted runners) — rule in `github-actions-engineer` agent,
+  `verifying-github-actions` skill audit, `AGENTS.md` universal rule.
+
+### Fixed
+
+- Updater skill list now includes `golem-plugin` (9 skills).
 
 ## [0.3.0] - 2026-10-04
 
