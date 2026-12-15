@@ -93,7 +93,7 @@ OpenCode will read `INSTALL.md` and execute every step automatically, handling e
 | 1 | Clone/update this repo |
 | 2 | Copy `opencode.json`, `package.json` → `~/.config/opencode/`, run `npm install` |
 | 3 | Copy 13 agent files → `~/.config/opencode/agents/` |
-| 4 | Copy 8 skills (brainstorming, writing-plans, visual-companion, caveman, go-review, memory, update-ai-setup, verifying-github-actions) → `~/.config/opencode/skills/` |
+| 4 | Copy 9 skills (brainstorming, writing-plans, visual-companion, caveman, go-review, memory, update-ai-setup, verifying-github-actions, golem-plugin) → `~/.config/opencode/skills/` |
 | 5 | Skip the caveman plugin (OpenCode 2 plugin API); prune caveman extras + cavecrew |
 | 6 | Remove legacy Superpowers artifacts and the old caveman plugin directory |
 | 7 | Verify everything is in place |
@@ -114,7 +114,7 @@ OpenCode will read `INSTALL.md` and execute every step automatically, handling e
 ├── package.json            # Local package marker
 ├── AGENTS.md               # Global caveman rules (seeded when absent)
 ├── agents/                 # 13 agent definitions (orchestrator + 12 specialists)
-├── skills/                 # 8 skills
+├── skills/                 # 9 skills
 │   ├── brainstorming/
 │   ├── writing-plans/
 │   ├── visual-companion/   # browser mockups (+ scripts/)
@@ -122,7 +122,8 @@ OpenCode will read `INSTALL.md` and execute every step automatically, handling e
 │   ├── go-review/
 │   ├── memory/
 │   ├── update-ai-setup/
-│   └── verifying-github-actions/
+│   ├── verifying-github-actions/
+│   └── golem-plugin/
 └── plugins/                # package plugins only; caveman plugin intentionally absent
 ```
 
@@ -184,7 +185,7 @@ Token file: `~/.config/opencode/.secrets/sonarqube-token`.
 ### Skills not found
 
 ```bash
-ls ~/.config/opencode/skills  # expect 8 dirs
+ls ~/.config/opencode/skills  # expect 9 dirs
 ```
 
 ### Caveman mode not switching

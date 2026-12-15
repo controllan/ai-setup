@@ -78,10 +78,10 @@ mkdir -p "$OPENCODE_CONFIG/agents"
 cp "$REPO_DIR/agents/"*.md "$OPENCODE_CONFIG/agents/"
 ```
 
-### 4. Repo skills (8)
+### 4. Repo skills (9)
 
 ```bash
-for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions golem-plugin; do
   mkdir -p "$OPENCODE_CONFIG/skills/$skill"
   cp -R "$REPO_DIR/skills/$skill/." "$OPENCODE_CONFIG/skills/$skill/"
 done
@@ -273,7 +273,7 @@ assert allowed == expected, (allowed, expected)
 print("subagent allowlist: OK")
 PY
 opencode --version
-for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions golem-plugin; do
   [ -f "$OPENCODE_CONFIG/skills/$skill/SKILL.md" ] && echo "$skill: OK" || echo "$skill: MISSING"
 done
 [ -x "$OPENCODE_CONFIG/skills/visual-companion/scripts/start-server.sh" ] && echo "companion scripts: OK" || echo "companion scripts: MISSING"

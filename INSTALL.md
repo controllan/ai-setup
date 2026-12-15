@@ -92,11 +92,11 @@ cp "$REPO_DIR/AGENTS.md" /path/to/your/project/AGENTS.md
 
 ---
 
-## Step 4: Install repo skills (8)
+## Step 4: Install repo skills (9)
 
 ```bash
 mkdir -p "$OPENCODE_CONFIG/skills"
-for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions golem-plugin; do
   mkdir -p "$OPENCODE_CONFIG/skills/$skill"
   cp -R "$REPO_DIR/skills/$skill/." "$OPENCODE_CONFIG/skills/$skill/"
 done
@@ -389,7 +389,7 @@ grep -l "mode: primary" "$OPENCODE_CONFIG/agents/"*.md
 grep -rn "subagent.*general\|general-purpose" "$OPENCODE_CONFIG/agents/" && echo "GENERAL LEAK: fix" || echo "no general delegation in agents: OK"
 
 echo "=== Skills ==="
-for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions golem-plugin; do
   [ -f "$OPENCODE_CONFIG/skills/$skill/SKILL.md" ] && echo "$skill: OK" || echo "$skill: MISSING (run Step 4)"
 done
 
