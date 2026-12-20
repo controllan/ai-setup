@@ -7,6 +7,8 @@ description: Use when creating, editing, testing, or releasing a golem plugin â€
 
 Private-core golem plugins only: core is `controllan/golem` (sibling checkout, default `../golem`), plugins are sibling repos `golem-<name>` (module `github.com/controllan/golem-<name>`). Core docs are referenced, never copied: sibling `../golem/docs/plugins.md`, `../golem/AGENTS.md`.
 
+Custom content (blocks/items/entities, resource packs, data-driven tables, recipes, item NBT limits, world generators): see [custom-content.md](custom-content.md).
+
 ## When to use
 
 Triggers: creating/editing/testing/releasing a golem plugin; `golem-<name>` repos; `plugin.Register`; `plugintest`; launcher local-path loop; go.work pin/bump.
