@@ -17,6 +17,7 @@ Refresh an existing ai-setup installation to the repo state. Every step is idemp
 OPENCODE_CONFIG="${OPENCODE_CONFIG_DIR:-$HOME/.config/opencode}"
 REPO_DIR="$(git rev-parse --show-toplevel 2>/dev/null || echo "$HOME/ai-setup")"
 PI_AGENT_DIR="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
+AGY_CONFIG="${AGY_CONFIG_DIR:-$HOME/.gemini/config}"
 ```
 
 ## Workflow
@@ -238,6 +239,24 @@ for pkg in @narumitw/pi-plan-mode @juicesharp/rpiv-todo @gotgenes/pi-permission-
 done
 ```
 
+### 7b. Antigravity CLI (`agy`, when installed)
+
+Source of truth: `antigravity/` + `skills/` in the repo. Runs whenever `agy` is on `PATH` or `~/.gemini/config` exists:
+
+```bash
+if command -v agy >/dev/null 2>&1 || [ -d "$AGY_CONFIG" ]; then
+  mkdir -p "$AGY_CONFIG/agents" "$AGY_CONFIG/skills"
+  cp "$REPO_DIR/antigravity/AGENTS.md" "$AGY_CONFIG/AGENTS.md"
+  cp "$REPO_DIR/antigravity/agents/"*.md "$AGY_CONFIG/agents/"
+  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+    mkdir -p "$AGY_CONFIG/skills/$skill"
+    cp -R "$REPO_DIR/skills/$skill/." "$AGY_CONFIG/skills/$skill/"
+  done
+  chmod +x "$AGY_CONFIG/skills/visual-companion/scripts/start-server.sh" \
+           "$AGY_CONFIG/skills/visual-companion/scripts/stop-server.sh"
+fi
+```
+
 ### 8. AGENTS.md routing guardrail
 
 Offer to copy it into the current project — ask first, never overwrite an existing project `AGENTS.md` without confirmation:
@@ -304,6 +323,15 @@ PY
 ls "$PI_AGENT_DIR/agents/"*.md | wc -l   # expect 12
 [ -L "$PI_AGENT_DIR/skills" ] && [ "$(readlink "$PI_AGENT_DIR/skills")" = "$OPENCODE_CONFIG/skills" ] && echo "pi skills symlink: OK" || echo "pi skills symlink: MISSING"
 for pkg in @tintinweb/pi-subagents @narumitw/pi-plan-mode @juicesharp/rpiv-todo @gotgenes/pi-permission-system; do pi list | grep -q "npm:$pkg" && echo "pi pkg $pkg: OK" || echo "pi pkg $pkg: MISSING"; done
+if command -v agy >/dev/null 2>&1 || [ -d "$AGY_CONFIG/agents" ]; then
+  echo "=== Antigravity CLI ==="
+  ls "$AGY_CONFIG/agents/"*.md | wc -l   # expect 13
+  grep -q 'caveman-begin' "$AGY_CONFIG/AGENTS.md" && echo "agy AGENTS.md: OK" || echo "agy AGENTS.md: MISSING"
+  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+    [ -f "$AGY_CONFIG/skills/$skill/SKILL.md" ] && echo "agy skill $skill: OK" || echo "agy skill $skill: MISSING"
+  done
+  command -v agy >/dev/null 2>&1 && agy agents || true
+fi
 ```
 
 On success, stamp the version:

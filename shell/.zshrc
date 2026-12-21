@@ -127,3 +127,23 @@ alias k=kubectl
 export GOPATH=$HOME/go
 export PATH=$PATH:$GOROOT/bin:$GOPATH/bin
 
+# Default Antigravity CLI to orchestrator agent when installed (subcommands and --agent pass through)
+agy() {
+  case "${1:-}" in
+    acp|agent|agents|agentview|changelog|conversations|help|install|login|logout|mcp|mic-serve|models|plugin|plugins|remote-control|server|update|usage|-h|--help|-v|--version)
+      command agy "$@"
+      return
+      ;;
+  esac
+  if [[ ! -f "${AGY_CONFIG_DIR:-$HOME/.gemini/config}/agents/orchestrator.md" ]]; then
+    command agy "$@"
+    return
+  fi
+  for arg in "$@"; do
+    case "$arg" in
+      --agent|--agent=*) command agy "$@"; return ;;
+    esac
+  done
+  command agy --agent orchestrator "$@"
+}
+

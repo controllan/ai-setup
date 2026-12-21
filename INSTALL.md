@@ -92,11 +92,11 @@ cp "$REPO_DIR/AGENTS.md" /path/to/your/project/AGENTS.md
 
 ---
 
-## Step 4: Install repo skills (9)
+## Step 4: Install repo skills (10)
 
 ```bash
 mkdir -p "$OPENCODE_CONFIG/skills"
-for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs; do
   mkdir -p "$OPENCODE_CONFIG/skills/$skill"
   cp -R "$REPO_DIR/skills/$skill/." "$OPENCODE_CONFIG/skills/$skill/"
 done
@@ -272,6 +272,29 @@ Existing installs: the updater skill ("update my ai-setup") runs the same steps.
 
 ---
 
+## Step 5c: Antigravity CLI (`agy`, optional harness)
+
+If `agy` (Google Antigravity CLI) is installed, sync `antigravity/` and the 8 skills into `~/.gemini/config/` (full reference: [`antigravity/README.md`](antigravity/README.md)):
+
+```bash
+AGY_CONFIG="${AGY_CONFIG_DIR:-$HOME/.gemini/config}"
+if command -v agy >/dev/null 2>&1 || [ -d "$AGY_CONFIG" ]; then
+  mkdir -p "$AGY_CONFIG/agents" "$AGY_CONFIG/skills"
+  cp "$REPO_DIR/antigravity/AGENTS.md" "$AGY_CONFIG/AGENTS.md"
+  cp "$REPO_DIR/antigravity/agents/"*.md "$AGY_CONFIG/agents/"
+  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs; do
+    mkdir -p "$AGY_CONFIG/skills/$skill"
+    cp -R "$REPO_DIR/skills/$skill/." "$AGY_CONFIG/skills/$skill/"
+  done
+  chmod +x "$AGY_CONFIG/skills/visual-companion/scripts/start-server.sh" \
+           "$AGY_CONFIG/skills/visual-companion/scripts/stop-server.sh"
+fi
+```
+
+Orchestrator uses `model: inherit` (select **Gemini Neon (High)** via `/model` or `agy --model gemini-4-neon-high`). All 12 specialist subagents run on Google **Gemini Helium** tiers (`XHigh`/`High`/`Medium`/`Low`). Use `agy` directly (delegation via global `AGENTS.md`) or `agy --agent orchestrator` for tool-enforced delegation.
+
+---
+
 ## Step 6: Install and configure Neovim
 
 Install Neovim via Homebrew and copy the config:
@@ -389,7 +412,7 @@ grep -l "mode: primary" "$OPENCODE_CONFIG/agents/"*.md
 grep -rn "subagent.*general\|general-purpose" "$OPENCODE_CONFIG/agents/" && echo "GENERAL LEAK: fix" || echo "no general delegation in agents: OK"
 
 echo "=== Skills ==="
-for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs; do
   [ -f "$OPENCODE_CONFIG/skills/$skill/SKILL.md" ] && echo "$skill: OK" || echo "$skill: MISSING (run Step 4)"
 done
 
@@ -424,6 +447,17 @@ ls "$PI_AGENT_DIR/agents/"*.md | wc -l   # expect 12
 [ -L "$PI_AGENT_DIR/skills" ] && [ "$(readlink "$PI_AGENT_DIR/skills")" = "$OPENCODE_CONFIG/skills" ] && echo "pi skills symlink: OK" || echo "pi skills symlink: MISSING"
 for pkg in @tintinweb/pi-subagents @narumitw/pi-plan-mode @juicesharp/rpiv-todo @gotgenes/pi-permission-system; do pi list | grep -q "npm:$pkg" && echo "pi pkg $pkg: OK" || echo "pi pkg $pkg: MISSING"; done
 pi -p "reply OK"   # optional smoke; expect a short answer
+
+echo "=== Antigravity CLI (if installed) ==="
+AGY_CONFIG="${AGY_CONFIG_DIR:-$HOME/.gemini/config}"
+if command -v agy >/dev/null 2>&1 || [ -d "$AGY_CONFIG/agents" ]; then
+  ls "$AGY_CONFIG/agents/"*.md | wc -l   # expect 13
+  grep -q 'caveman-begin' "$AGY_CONFIG/AGENTS.md" && echo "agy AGENTS.md: OK" || echo "agy AGENTS.md: MISSING"
+  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs; do
+    [ -f "$AGY_CONFIG/skills/$skill/SKILL.md" ] && echo "agy skill $skill: OK" || echo "agy skill $skill: MISSING"
+  done
+  command -v agy >/dev/null 2>&1 && agy agents || true
+fi
 
 echo "=== Neovim ==="
 nvim --version | head -1

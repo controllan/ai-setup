@@ -8,6 +8,7 @@ Complete AI development environment — **OpenCode 2 + Agents + Workflow Skills 
 |-----------|-------------|--------|
 | **OpenCode** | AI coding agent for the terminal | Homebrew |
 | **Pi** | Second harness (`pi-coding-agent`) — same agents, skills, caveman; `pi/` is the shared Pi config source | Homebrew |
+| **Antigravity CLI** | Third harness (`agy`) — same orchestrator + 12 specialists (Neon orchestrator via `inherit`, Helium subagents), 8 skills, caveman; `antigravity/` is the shared config source | Google Antigravity |
 | **Workflow skills** | brainstorming, writing-plans, visual-companion — vendored + adapted | Local skills |
 | **Caveman** | Token compression (cuts ~75% output) — trimmed skill + always-on `AGENTS.md` rules; dynamic plugin disabled on OpenCode 2 | Local skill |
 | **Memory** | Persistent agent memory via Obsidian | Local skill |
@@ -54,6 +55,18 @@ OpenCode and Pi are both supported. The repo is the source of truth for shared c
 | Permission policy | `pi/extensions/pi-permission-system/config.json` |
 
 Machine-local, never committed: local providers (`ollama`, `omlx`, `mtplx`, `mlx-lm`) and local settings keys (`theme`, `lastChangelogVersion`). The updater deep-merges: repo wins, local values survive.
+
+## Antigravity CLI (`agy`)
+
+Google Antigravity CLI (`agy`) is supported via `antigravity/` — full guide in [antigravity/README.md](antigravity/README.md).
+
+| Synced from repo | Destination |
+|---|---|
+| Global rules (`antigravity/AGENTS.md`) | `~/.gemini/config/AGENTS.md` (Caveman + orchestrator routing + model matrix) |
+| Agents (`antigravity/agents/*.md`) | `~/.gemini/config/agents/` (13 files: `orchestrator` + 12 specialists) |
+| Skills (`skills/*`) | `~/.gemini/config/skills/` (8 skills) |
+
+Model split: `orchestrator` uses `model: inherit` (your selected session model, e.g. **Gemini Neon (High)**); the 12 specialist subagents run on Google **Gemini Helium** tiers (`XHigh` for `software-architect`/`security-reviewer`, `High` for developers/`test-engineer`/`code-reviewer`, `Medium` for `technical-writer`/`ux-ui-designer`, `Low` for `git-expert`). Launch `agy` normally (rules enforce delegation via `AGENTS.md`) or `agy --agent orchestrator` for tool-enforced delegation (no direct file-write tools on the orchestrator).
 
 ## Installation (Two Phases)
 
@@ -151,6 +164,24 @@ Live Pi install (`~/.pi/agent/`):
 └── extensions/
     └── pi-permission-system/
         └── config.json
+```
+
+Repo Antigravity config (`antigravity/`):
+
+```
+antigravity/
+├── README.md                 # Antigravity CLI setup, model tiering, usage, verify
+├── AGENTS.md                 # Caveman block + Antigravity orchestrator routing/model matrix
+└── agents/                   # 13 agents (orchestrator + 12 Helium specialists)
+```
+
+Live Antigravity install (`~/.gemini/config/`):
+
+```
+~/.gemini/config/
+├── AGENTS.md
+├── agents/                   # 13 agents (orchestrator + 12 specialists)
+└── skills/                   # 8 skills
 ```
 
 ## Manual Installation
