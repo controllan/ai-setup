@@ -8,7 +8,7 @@ Complete AI development environment — **OpenCode 2 + Agents + Workflow Skills 
 |-----------|-------------|--------|
 | **OpenCode** | AI coding agent for the terminal | Homebrew |
 | **Pi** | Second harness (`pi-coding-agent`) — same agents, skills, caveman; `pi/` is the shared Pi config source | Homebrew |
-| **Antigravity CLI** | Third harness (`agy`) — same orchestrator + 12 specialists (Neon orchestrator via `inherit`, Helium subagents), 8 skills, caveman; `antigravity/` is the shared config source | Google Antigravity |
+| **Antigravity CLI** | Third harness (`agy`) — same orchestrator + 12 specialists (Neon orchestrator via `inherit`, Helium subagents), 10 skills, caveman; `antigravity/` is the shared config source | Google Antigravity |
 | **Workflow skills** | brainstorming, writing-plans, visual-companion — vendored + adapted | Local skills |
 | **Caveman** | Token compression (cuts ~75% output) — trimmed skill + always-on `AGENTS.md` rules; dynamic plugin disabled on OpenCode 2 | Local skill |
 | **Memory** | Persistent agent memory via Obsidian | Local skill |
@@ -64,7 +64,7 @@ Google Antigravity CLI (`agy`) is supported via `antigravity/` — full guide in
 |---|---|
 | Global rules (`antigravity/AGENTS.md`) | `~/.gemini/config/AGENTS.md` (Caveman + orchestrator routing + model matrix) |
 | Agents (`antigravity/agents/*.md`) | `~/.gemini/config/agents/` (13 files: `orchestrator` + 12 specialists) |
-| Skills (`skills/*`) | `~/.gemini/config/skills/` (8 skills) |
+| Skills (`skills/*`) | `~/.gemini/config/skills/` (10 skills) |
 
 Model split: `orchestrator` uses `model: inherit` (your selected session model, e.g. **Gemini Neon (High)**); the 12 specialist subagents run on Google **Gemini Helium** tiers (`XHigh` for `software-architect`/`security-reviewer`, `High` for developers/`test-engineer`/`code-reviewer`, `Medium` for `technical-writer`/`ux-ui-designer`, `Low` for `git-expert`). Launch `agy` normally (rules enforce delegation via `AGENTS.md`) or `agy --agent orchestrator` for tool-enforced delegation (no direct file-write tools on the orchestrator).
 
@@ -106,7 +106,7 @@ OpenCode will read `INSTALL.md` and execute every step automatically, handling e
 | 1 | Clone/update this repo |
 | 2 | Copy `opencode.json`, `package.json` → `~/.config/opencode/`, run `npm install` |
 | 3 | Copy 13 agent files → `~/.config/opencode/agents/` |
-| 4 | Copy 8 skills (brainstorming, writing-plans, visual-companion, caveman, go-review, memory, update-ai-setup, verifying-github-actions) → `~/.config/opencode/skills/` |
+| 4 | Copy 10 skills (brainstorming, writing-plans, visual-companion, caveman, go-review, memory, update-ai-setup, verifying-github-actions, living-docs, public-posting-safety) → `~/.config/opencode/skills/` |
 | 5 | Skip the caveman plugin (OpenCode 2 plugin API); prune caveman extras + cavecrew |
 | 6 | Remove legacy Superpowers artifacts and the old caveman plugin directory |
 | 7 | Verify everything is in place |
@@ -127,7 +127,7 @@ OpenCode will read `INSTALL.md` and execute every step automatically, handling e
 ├── package.json            # Local package marker
 ├── AGENTS.md               # Global caveman rules (seeded when absent)
 ├── agents/                 # 13 agent definitions (orchestrator + 12 specialists)
-├── skills/                 # 8 skills
+├── skills/                 # 10 skills
 │   ├── brainstorming/
 │   ├── writing-plans/
 │   ├── visual-companion/   # browser mockups (+ scripts/)
@@ -136,6 +136,8 @@ OpenCode will read `INSTALL.md` and execute every step automatically, handling e
 │   ├── memory/
 │   ├── update-ai-setup/
 │   ├── verifying-github-actions/
+│   ├── living-docs/
+│   └── public-posting-safety/
 └── plugins/                # package plugins only; caveman plugin intentionally absent
 ```
 
@@ -181,7 +183,7 @@ Live Antigravity install (`~/.gemini/config/`):
 ~/.gemini/config/
 ├── AGENTS.md
 ├── agents/                   # 13 agents (orchestrator + 12 specialists)
-└── skills/                   # 8 skills
+└── skills/                   # 10 skills
 ```
 
 ## Manual Installation
@@ -215,7 +217,7 @@ Token file: `~/.config/opencode/.secrets/sonarqube-token`.
 ### Skills not found
 
 ```bash
-ls ~/.config/opencode/skills  # expect 9 dirs
+ls ~/.config/opencode/skills  # expect 10 dirs
 ```
 
 ### Caveman mode not switching

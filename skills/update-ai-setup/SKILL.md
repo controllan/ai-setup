@@ -79,10 +79,10 @@ mkdir -p "$OPENCODE_CONFIG/agents"
 cp "$REPO_DIR/agents/"*.md "$OPENCODE_CONFIG/agents/"
 ```
 
-### 4. Repo skills (9)
+### 4. Repo skills (10)
 
 ```bash
-for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs public-posting-safety; do
   mkdir -p "$OPENCODE_CONFIG/skills/$skill"
   cp -R "$REPO_DIR/skills/$skill/." "$OPENCODE_CONFIG/skills/$skill/"
 done
@@ -248,7 +248,7 @@ if command -v agy >/dev/null 2>&1 || [ -d "$AGY_CONFIG" ]; then
   mkdir -p "$AGY_CONFIG/agents" "$AGY_CONFIG/skills"
   cp "$REPO_DIR/antigravity/AGENTS.md" "$AGY_CONFIG/AGENTS.md"
   cp "$REPO_DIR/antigravity/agents/"*.md "$AGY_CONFIG/agents/"
-  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs public-posting-safety; do
     mkdir -p "$AGY_CONFIG/skills/$skill"
     cp -R "$REPO_DIR/skills/$skill/." "$AGY_CONFIG/skills/$skill/"
   done
@@ -292,7 +292,7 @@ assert allowed == expected, (allowed, expected)
 print("subagent allowlist: OK")
 PY
 opencode --version
-for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs public-posting-safety; do
   [ -f "$OPENCODE_CONFIG/skills/$skill/SKILL.md" ] && echo "$skill: OK" || echo "$skill: MISSING"
 done
 [ -x "$OPENCODE_CONFIG/skills/visual-companion/scripts/start-server.sh" ] && echo "companion scripts: OK" || echo "companion scripts: MISSING"
@@ -327,7 +327,7 @@ if command -v agy >/dev/null 2>&1 || [ -d "$AGY_CONFIG/agents" ]; then
   echo "=== Antigravity CLI ==="
   ls "$AGY_CONFIG/agents/"*.md | wc -l   # expect 13
   grep -q 'caveman-begin' "$AGY_CONFIG/AGENTS.md" && echo "agy AGENTS.md: OK" || echo "agy AGENTS.md: MISSING"
-  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs public-posting-safety; do
     [ -f "$AGY_CONFIG/skills/$skill/SKILL.md" ] && echo "agy skill $skill: OK" || echo "agy skill $skill: MISSING"
   done
   command -v agy >/dev/null 2>&1 && agy agents || true

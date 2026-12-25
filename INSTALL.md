@@ -96,7 +96,7 @@ cp "$REPO_DIR/AGENTS.md" /path/to/your/project/AGENTS.md
 
 ```bash
 mkdir -p "$OPENCODE_CONFIG/skills"
-for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs; do
+for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs public-posting-safety; do
   mkdir -p "$OPENCODE_CONFIG/skills/$skill"
   cp -R "$REPO_DIR/skills/$skill/." "$OPENCODE_CONFIG/skills/$skill/"
 done
@@ -274,7 +274,7 @@ Existing installs: the updater skill ("update my ai-setup") runs the same steps.
 
 ## Step 5c: Antigravity CLI (`agy`, optional harness)
 
-If `agy` (Google Antigravity CLI) is installed, sync `antigravity/` and the 8 skills into `~/.gemini/config/` (full reference: [`antigravity/README.md`](antigravity/README.md)):
+If `agy` (Google Antigravity CLI) is installed, sync `antigravity/` and the 10 skills into `~/.gemini/config/` (full reference: [`antigravity/README.md`](antigravity/README.md)):
 
 ```bash
 AGY_CONFIG="${AGY_CONFIG_DIR:-$HOME/.gemini/config}"
@@ -282,7 +282,7 @@ if command -v agy >/dev/null 2>&1 || [ -d "$AGY_CONFIG" ]; then
   mkdir -p "$AGY_CONFIG/agents" "$AGY_CONFIG/skills"
   cp "$REPO_DIR/antigravity/AGENTS.md" "$AGY_CONFIG/AGENTS.md"
   cp "$REPO_DIR/antigravity/agents/"*.md "$AGY_CONFIG/agents/"
-  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs; do
+  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs public-posting-safety; do
     mkdir -p "$AGY_CONFIG/skills/$skill"
     cp -R "$REPO_DIR/skills/$skill/." "$AGY_CONFIG/skills/$skill/"
   done
@@ -412,7 +412,7 @@ grep -l "mode: primary" "$OPENCODE_CONFIG/agents/"*.md
 grep -rn "subagent.*general\|general-purpose" "$OPENCODE_CONFIG/agents/" && echo "GENERAL LEAK: fix" || echo "no general delegation in agents: OK"
 
 echo "=== Skills ==="
-for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs; do
+for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs public-posting-safety; do
   [ -f "$OPENCODE_CONFIG/skills/$skill/SKILL.md" ] && echo "$skill: OK" || echo "$skill: MISSING (run Step 4)"
 done
 
@@ -453,7 +453,7 @@ AGY_CONFIG="${AGY_CONFIG_DIR:-$HOME/.gemini/config}"
 if command -v agy >/dev/null 2>&1 || [ -d "$AGY_CONFIG/agents" ]; then
   ls "$AGY_CONFIG/agents/"*.md | wc -l   # expect 13
   grep -q 'caveman-begin' "$AGY_CONFIG/AGENTS.md" && echo "agy AGENTS.md: OK" || echo "agy AGENTS.md: MISSING"
-  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs; do
+  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs public-posting-safety; do
     [ -f "$AGY_CONFIG/skills/$skill/SKILL.md" ] && echo "agy skill $skill: OK" || echo "agy skill $skill: MISSING"
   done
   command -v agy >/dev/null 2>&1 && agy agents || true

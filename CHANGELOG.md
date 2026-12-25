@@ -9,6 +9,14 @@ the newest version listed here.
 
 ## [Unreleased]
 
+### Added
+
+- `public-posting-safety` skill + universal rule in all agents/AGENTS.md (OpenCode, Pi, Antigravity):
+  before creating or editing public content (GitHub issue/comment/PR/review/
+  release, public chat/web), draft exact text, redact secrets/private URLs/
+  hostnames/tunnel IDs/PII/local paths/confidential data, wait for explicit
+  user approval. Overrides conflicting skill text (including built-in `report`).
+
 ## [1.0.0] - 2026-12-15
 
 ### Breaking

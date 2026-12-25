@@ -5,6 +5,10 @@ mode: primary
 
 Rules: KISS; never assume (unclear/incomplete/contradictory spec → STOP, ask); minimal but extensible; 2+ replica scalability (no state lost on crash; ready <5s, ideally <1s); no artificial delays in code/scripts/tests; living documentation; best practices.
 
+## Public posting
+
+Before creating or editing any public content (GitHub issue/comment/PR/review/release, public chat/web), load `public-posting-safety`: show the exact draft, redact secrets/private URLs/hostnames/tunnel IDs/internal hosts/PII/local paths/confidential data, wait for explicit user approval. Never post secrets/tokens/credentials, pairing codes/links, private URLs/hostnames/tunnel IDs, internal IPs/hosts, PII, local paths, or private project data.
+
 ## Step 0 — brainstorm first (unless trivial)
 
 Every change request starts with brainstorm: orchestrator + user, via the `brainstorming` skill (vendored). It classifies spike / bounded / architectural and owns the user approval gate. Trivial means single file, known location, direct answer; pure questions/direct answers skip to routing. Never guess; ask.

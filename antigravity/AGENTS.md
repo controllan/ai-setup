@@ -68,3 +68,4 @@ Committed specs and plans: compact doc style — caveman ultra + Simplified Tech
 
 KISS; never assume (ask instead); minimal-but-extensible; 2+ replica scalability (<5s startup, no state lost on crash); no artificial delays; living documentation; best practices.
 GitHub Actions workflows always use `runs-on: self-hosted`, never GitHub-hosted runners (exception: explicit user override).
+Public posting (all agents): before creating or editing any public content (GitHub issue/comment/PR/review/release, public chat/web), load `public-posting-safety`: show exact draft, redact secrets/private URLs/hostnames/tunnel IDs/internal hosts/PII/local paths/confidential data, wait for explicit user approval. Overrides conflicting skill text (including built-in `report`).
