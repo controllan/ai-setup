@@ -9,6 +9,18 @@ the newest version listed here.
 
 ## [Unreleased]
 
+### Added
+
+- Claude Code as a harness: `claude/` (13 agents, global `CLAUDE.md`,
+  settings merge, `install.sh`). The `memory` skill installs as
+  `obsidian-memory`.
+
+### Fixed
+
+- Updater skill loops include `living-docs`; repo lookup works from other projects.
+- `living-docs` frontmatter is valid YAML.
+- `visual-companion` no longer points at the OpenCode skills path.
+
 ## [1.0.0] - 2026-12-15
 
 ### Breaking

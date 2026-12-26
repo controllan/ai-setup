@@ -50,6 +50,8 @@ Write — only on explicit user request ("remember …", "save …"):
 
 ## Tools
 
+Tool name prefixes differ per harness (Claude Code: `mcp__obsidian__*`). Use the obsidian MCP server's matching tool.
+
 Use `mcp-obsidian_append_content` tool from the obsidian MCP.
 Use `mcp-obsidian_get_file_contents` to read memory files.
 Use `mcp-obsidian_search` to find context.

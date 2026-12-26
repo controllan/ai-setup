@@ -295,6 +295,18 @@ Orchestrator uses `model: inherit` (select **Gemini Neon (High)** via `/model` o
 
 ---
 
+## Step 5d: Claude Code (optional harness)
+
+If Claude Code is used (CLI or desktop app), install globally into `~/.claude` (full reference: [`claude/README.md`](claude/README.md)):
+
+```bash
+if command -v claude >/dev/null 2>&1 || [ -d "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" ]; then
+  bash "$REPO_DIR/claude/install.sh"
+fi
+```
+
+---
+
 ## Step 6: Install and configure Neovim
 
 Install Neovim via Homebrew and copy the config:

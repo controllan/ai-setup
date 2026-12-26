@@ -1,0 +1,25 @@
+{
+  "agent": "orchestrator",
+  "permissions": {
+    "deny": [
+      "Agent(general-purpose)",
+      "Agent(Explore)",
+      "Agent(Plan)",
+      "Agent(claude)",
+      "Read(//**/.env)",
+      "Read(//**/.env.local)",
+      "Read(//**/.env.*.local)",
+      "Read(//**/.env.production)",
+      "Read(~/.ssh/**)",
+      "Read(//**/.secrets/**)",
+      "Read(~/.local/share/opencode/auth.json)",
+      "Read(~/.pi/agent/auth.json)"
+    ],
+    "ask": [
+      "Bash(rm -rf *)",
+      "Bash(sudo *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)"
+    ]
+  }
+}

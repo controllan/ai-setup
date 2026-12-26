@@ -15,7 +15,9 @@ Refresh an existing ai-setup installation to the repo state. Every step is idemp
 
 ```bash
 OPENCODE_CONFIG="${OPENCODE_CONFIG_DIR:-$HOME/.config/opencode}"
-REPO_DIR="$(git rev-parse --show-toplevel 2>/dev/null || echo "$HOME/ai-setup")"
+REPO_DIR="$(git rev-parse --show-toplevel 2>/dev/null)"
+[ -f "$REPO_DIR/claude/install.sh" ] || REPO_DIR="$HOME/ai-setup"   # current project is not ai-setup
+[ -f "$REPO_DIR/claude/install.sh" ] || REPO_DIR="$HOME/workspace/ai-setup"
 PI_AGENT_DIR="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
 AGY_CONFIG="${AGY_CONFIG_DIR:-$HOME/.gemini/config}"
 ```
@@ -82,7 +84,7 @@ cp "$REPO_DIR/agents/"*.md "$OPENCODE_CONFIG/agents/"
 ### 4. Repo skills (9)
 
 ```bash
-for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs; do
   mkdir -p "$OPENCODE_CONFIG/skills/$skill"
   cp -R "$REPO_DIR/skills/$skill/." "$OPENCODE_CONFIG/skills/$skill/"
 done
@@ -248,7 +250,7 @@ if command -v agy >/dev/null 2>&1 || [ -d "$AGY_CONFIG" ]; then
   mkdir -p "$AGY_CONFIG/agents" "$AGY_CONFIG/skills"
   cp "$REPO_DIR/antigravity/AGENTS.md" "$AGY_CONFIG/AGENTS.md"
   cp "$REPO_DIR/antigravity/agents/"*.md "$AGY_CONFIG/agents/"
-  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs; do
     mkdir -p "$AGY_CONFIG/skills/$skill"
     cp -R "$REPO_DIR/skills/$skill/." "$AGY_CONFIG/skills/$skill/"
   done
@@ -256,6 +258,18 @@ if command -v agy >/dev/null 2>&1 || [ -d "$AGY_CONFIG" ]; then
            "$AGY_CONFIG/skills/visual-companion/scripts/stop-server.sh"
 fi
 ```
+
+### 7c. Claude Code (when installed)
+
+Source of truth: `claude/` + `skills/`. Global, idempotent; run it even when step 1b says verify-only:
+
+```bash
+if command -v claude >/dev/null 2>&1 || [ -d "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" ]; then
+  bash "$REPO_DIR/claude/install.sh"
+fi
+```
+
+A `WARN` about `CLAUDE.md` means the user owns that file: report it, do not overwrite.
 
 ### 8. AGENTS.md routing guardrail
 
@@ -292,7 +306,7 @@ assert allowed == expected, (allowed, expected)
 print("subagent allowlist: OK")
 PY
 opencode --version
-for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs; do
   [ -f "$OPENCODE_CONFIG/skills/$skill/SKILL.md" ] && echo "$skill: OK" || echo "$skill: MISSING"
 done
 [ -x "$OPENCODE_CONFIG/skills/visual-companion/scripts/start-server.sh" ] && echo "companion scripts: OK" || echo "companion scripts: MISSING"
@@ -327,7 +341,7 @@ if command -v agy >/dev/null 2>&1 || [ -d "$AGY_CONFIG/agents" ]; then
   echo "=== Antigravity CLI ==="
   ls "$AGY_CONFIG/agents/"*.md | wc -l   # expect 13
   grep -q 'caveman-begin' "$AGY_CONFIG/AGENTS.md" && echo "agy AGENTS.md: OK" || echo "agy AGENTS.md: MISSING"
-  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+  for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs; do
     [ -f "$AGY_CONFIG/skills/$skill/SKILL.md" ] && echo "agy skill $skill: OK" || echo "agy skill $skill: MISSING"
   done
   command -v agy >/dev/null 2>&1 && agy agents || true

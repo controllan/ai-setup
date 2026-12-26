@@ -9,6 +9,7 @@ Loaded every session; overrides conflicting skill text about which agent to use.
   `software-architect`, `go-developer`, `java-developer`, `frontend-developer`,
   `go-wasm-developer`, `github-actions-engineer`, `git-expert`, `ux-ui-designer`,
   `test-engineer`, `technical-writer`, `code-reviewer`, `security-reviewer`.
+- Claude Code: the tool is `Agent` (`subagent_type`); the denied built-ins are `general-purpose`, `Explore`, `Plan`, `claude`.
 - NEVER invoke `subagent` with `agent` `general`, `explore`, `build`, `plan` — denied in `subagent` permissions; re-route.
 - Skill suggesting a general-purpose subagent: substitute the matching specialist; other skill text applies.
 - Specialists are leaf workers with no `subagent` access — never ask them to delegate; give complete, self-contained prompts.
