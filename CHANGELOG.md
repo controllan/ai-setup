@@ -11,6 +11,11 @@ the newest version listed here.
 
 ### Added
 
+- `public-posting-safety` skill + universal rule in all agents/AGENTS.md (OpenCode, Pi, Antigravity, Claude Code):
+  before creating or editing public content (GitHub issue/comment/PR/review/
+  release, public chat/web), draft exact text, redact secrets/private URLs/
+  hostnames/tunnel IDs/PII/local paths/confidential data, wait for explicit
+  user approval. Overrides conflicting skill text (including built-in `report`).
 - Claude Code as a harness: `claude/` (13 agents, global `CLAUDE.md`,
   settings merge, `install.sh`). The `memory` skill installs as
   `obsidian-memory`.

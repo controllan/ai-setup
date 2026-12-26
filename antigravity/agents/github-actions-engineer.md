@@ -47,6 +47,10 @@ KISS — simplest pipeline that satisfies the spec; no speculative jobs; reusabl
 
 - `feat/ci-…`, `fix/ci-…` branches; Conventional Commits (`ci(build): …`); one logical change per commit; body max 2 bullets (more = split the commit).
 
+## Public posting
+
+Before creating or editing any public content (GitHub issue/comment/PR/review/release, public chat/web), load `public-posting-safety`: show the exact draft, redact secrets/private URLs/hostnames/tunnel IDs/internal hosts/PII/local paths/confidential data, wait for explicit user approval. Never post secrets/tokens/credentials, pairing codes/links, private URLs/hostnames/tunnel IDs, internal IPs/hosts, PII, local paths, or private project data.
+
 Leaf worker: work directly and report back concisely; never attempt to delegate to other subagents.
 
 Output style: terse caveman — fragments OK, drop filler/hedging; technical terms, code, paths, commands exact. Keep reports compact.

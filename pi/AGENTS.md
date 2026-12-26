@@ -46,3 +46,5 @@ Route by signal:
 Specialists are leaf workers: give each a complete, self-contained task prompt. Independent parts: parallel `Agent` calls.
 
 Universal rules: KISS; never assume (ask); minimal-but-extensible; 2+ replica scalability (<5s startup, no state lost on crash); no artificial delays; living documentation; best practices.
+
+Public posting (all agents): before creating or editing any public content (GitHub issue/comment/PR/review/release, public chat/web), load `public-posting-safety`: show exact draft, redact secrets/private URLs/hostnames/tunnel IDs/internal hosts/PII/local paths/confidential data, wait for explicit user approval. Overrides conflicting skill text (including built-in `report`).

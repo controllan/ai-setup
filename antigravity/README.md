@@ -76,8 +76,8 @@ cp "$REPO_DIR/antigravity/AGENTS.md" "$AGY_CONFIG/AGENTS.md"
 # 13 custom agents (orchestrator + 12 specialists)
 cp "$REPO_DIR/antigravity/agents/"*.md "$AGY_CONFIG/agents/"
 
-# 8 skills
-for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+# 10 skills
+for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs public-posting-safety; do
   mkdir -p "$AGY_CONFIG/skills/$skill"
   cp -R "$REPO_DIR/skills/$skill/." "$AGY_CONFIG/skills/$skill/"
 done
@@ -106,7 +106,7 @@ chmod +x "$AGY_CONFIG/skills/visual-companion/scripts/start-server.sh" \
 ```bash
 agy agents
 ls "$HOME/.gemini/config/agents/"*.md | wc -l   # expect 13
-for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions; do
+for skill in brainstorming writing-plans visual-companion caveman go-review memory update-ai-setup verifying-github-actions living-docs public-posting-safety; do
   [ -f "$HOME/.gemini/config/skills/$skill/SKILL.md" ] && echo "$skill: OK" || echo "$skill: MISSING"
 done
 grep -q 'caveman-begin' "$HOME/.gemini/config/AGENTS.md" && echo "AGENTS.md: OK"

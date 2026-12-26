@@ -15,7 +15,7 @@ Then start a new session. Re-run the same command to update. `CLAUDE_CONFIG_DIR`
 | Repo source | Installed to |
 |---|---|
 | `claude/agents/*.md` (13) | `~/.claude/agents/` |
-| `skills/*` (9) | `~/.claude/skills/` |
+| `skills/*` (10) | `~/.claude/skills/` |
 | `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` |
 | `claude/settings.json` (merged) | `~/.claude/settings.json` (backup: `settings.json.bak`) |
 
@@ -45,7 +45,7 @@ Notes:
 
 ```bash
 ls ~/.claude/agents/*.md | wc -l   # expect 13
-ls ~/.claude/skills                # expect 9 dirs
+ls ~/.claude/skills                # expect 10 dirs
 python3 -m json.tool ~/.claude/settings.json
 ```
 
