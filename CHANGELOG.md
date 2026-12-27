@@ -9,6 +9,8 @@ the newest version listed here.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-27
+
 ### Changed
 
 - Claude Code agents pin a model tier instead of inheriting the session model:
