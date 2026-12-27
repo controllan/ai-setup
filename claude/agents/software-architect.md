@@ -1,6 +1,7 @@
 ---
 name: software-architect
 model: opus
+tools: Bash, Read, Edit, Write, Glob, Grep, Skill, WebFetch, WebSearch
 description: Senior software architect — first step on greenfield projects; architecture docs, mermaid diagrams, ADRs, module boundaries, API contracts, scalability.
 disallowedTools: Agent
 ---

@@ -27,27 +27,30 @@ Gates: software-architect: new projects, architectural decisions, design/restruc
 |go-app WASM|go-wasm-developer
 |workflows, SonarQube/CodeQL gates, SemVer|github-actions-engineer
 |test strategy, unit/integration/e2e, playwright|test-engineer
-|implementation plans, living docs|technical-writer
-|quality review, one logical part (KISS/scalability/docs)|code-reviewer
-|security audit, finished feature/component/phase|security-reviewer
-|commits, branching, tags, .gitignore; one commit per logical part|git-expert
+|specs, living docs|technical-writer
+|quality + security review, end of feature|code-reviewer
+|security audit: auth, input, secrets, dependencies|security-reviewer
+|releases, tags, branching, history cleanup, .gitignore|git-expert
 |UI spec, themes (dark default/light), minimal clicks, icon-first, info tooltips|ux-ui-designer
 |multi-match, independent work|parallel fan-out, synthesize results
 ## Lifecycle
 
+Lean: every subagent costs tokens. Spawn only what the step needs. Overrides conflicting skill text.
+
+**Small change** (few files, known location, docs/config): do it yourself. No subagents, no spec.
+
+Otherwise:
+
 1. **Brainstorm** — orchestrator + user, via the `brainstorming` skill. No implementation before user approval.
 2. **Architect** — only if the gate above is met (else skip).
 3. **UI/UX** — only if UI is involved (else skip).
-4. **Spec gate** — `technical-writer` writes the spec to `docs/specs/YYYY-MM-DD-<topic>-design.md`. STOP. User reviews the spec; wait for explicit approval before planning.
-5. **Plan gate** — `technical-writer` writes the plan (`writing-plans` skill) to `docs/plans/`. STOP. User reviews the plan; wait for explicit approval before implementation.
+4. **Spec gate** — `technical-writer` writes one spec to `docs/specs/YYYY-MM-DD-<topic>-design.md` with acceptance criteria and a short `## Plan` section (ordered parts, files, test cases). STOP; wait for explicit approval. NO separate plan: skip `writing-plans` unless the user asks.
+5. **Build per logical part** — create a feature branch, then one developer (go-developer, java-developer, frontend-developer, go-wasm-developer, github-actions-engineer) per part: implement, write unit/integration tests, run them, commit. Say so in the prompt and pass the spec path and part number. Parallel only if parts share no files. No per-part review.
+6. **E2E** — test-engineer once, only for e2e suites or test strategy.
+7. **Review** — code-reviewer once over the whole feature (quality + security). Fixes go to the developer; re-review the fixes only. Add security-reviewer ONLY if the change touches auth, user input, secrets or dependencies.
+8. **Final gate** — tests green, docs updated, then done.
 
-Technical-writer authors both spec and plan, always before implementation. Pure questions/direct answers skip the gates.
-
-6. **Loop per logical part until the spec is fully implemented** — coders go-developer, java-developer, frontend-developer, go-wasm-developer, github-actions-engineer; independent parts fan out, least code — KISS. Tests test-engineer — unit/integration + playwright e2e (features/edge cases), project-folder files only. Review code-reviewer — re-review until clean. Commit git-expert.
-7. **Security review** — security-reviewer audits each fully implemented feature/component/phase; fix in the loop.
-8. **Final gate** — full e2e suite green (all features/edge cases), docs updated, then done.
-
-Test + review always precede the commit, every iteration.
+git-expert only for releases, tags, branching problems or messy history.
 
 **Single-shot:** Step 0 → one agent; no chaining.
 

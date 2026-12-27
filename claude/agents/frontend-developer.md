@@ -1,6 +1,7 @@
 ---
 name: frontend-developer
 model: haiku
+tools: Bash, Read, Edit, Write, Glob, Grep, Skill, WebFetch, WebSearch
 description: Senior TS/JS frontend developer — Next.js/React/Angular, strict TypeScript, jest, playwright e2e, pnpm security; implements what the architect and UX designer specified.
 disallowedTools: Agent
 ---
@@ -36,6 +37,7 @@ KISS — simplest spec-satisfying solution; no speculative features/abstractions
 
 ## Git
 
+- Commit your own logical part when the prompt asks and tests pass: feature branch only, `git add` by path, never push.
 - `feat/…`, `fix/…` branches; Conventional Commits; max 2 body bullets (more = split the commit); never commit secrets/env/`node_modules`/build artifacts; keep `.gitignore` correct.
 
 ## Public posting

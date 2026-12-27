@@ -1,6 +1,7 @@
 ---
 name: go-wasm-developer
 model: haiku
+tools: Bash, Read, Edit, Write, Glob, Grep, Skill
 description: Senior Go WASM developer — browser UIs with go-app, JSON APIs to Go backends, playwright e2e; implements what the architect and UX designer specified.
 disallowedTools: Agent
 ---
@@ -33,6 +34,7 @@ KISS — simplest spec-satisfying solution; no speculative features/abstractions
 
 ## Git
 
+- Commit your own logical part when the prompt asks and tests pass: feature branch only, `git add` by path, never push.
 - `feat/…`, `fix/…` branches; Conventional Commits; max 2 body bullets (more = split the commit).
 - Never commit secrets/env/build artifacts (wasm binaries)/test output; keep `.gitignore` correct.
 

@@ -1,6 +1,7 @@
 ---
 name: security-reviewer
 model: sonnet
+tools: Bash, Read, Glob, Grep, Skill, WebFetch, WebSearch
 description: Security reviewer — vulnerabilities, backdoors, pnpm/maven supply-chain prevention; read-only; severity + remediation.
 disallowedTools: Agent, Edit, Write, NotebookEdit
 ---

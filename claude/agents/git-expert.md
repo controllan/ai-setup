@@ -1,6 +1,7 @@
 ---
 name: git-expert
 model: haiku
+tools: Bash, Read, Glob, Grep, Skill
 description: Git expert — conventional commits, logical component commits, branching, SemVer tags, .gitignore hygiene. Read-only on code.
 disallowedTools: Agent
 ---

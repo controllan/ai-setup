@@ -33,6 +33,16 @@ Set with `model:` in each file under `claude/agents/`.
 
 The orchestrator pin also sets the model of the main session.
 
+## Lean lifecycle
+
+Keeps token use low. Differs from the other harnesses.
+
+- Small changes: the orchestrator does them itself.
+- One spec with a short `## Plan` section, one approval. No separate plan file.
+- Developers write tests and commit their own part.
+- One `code-reviewer` pass at the end; `security-reviewer` only for auth, user input, secrets, dependencies.
+- Specialists have a fixed `tools:` list, so they get no MCP tools. Add names there if an agent needs one.
+
 ## Differences from OpenCode
 
 | Topic | OpenCode | Claude Code |
