@@ -21,6 +21,18 @@ Then start a new session. Re-run the same command to update. `CLAUDE_CONFIG_DIR`
 
 `CLAUDE.md` is overwritten only while it keeps the `managed by ai-setup` first line. The merge keeps your own keys and unions permission lists.
 
+## Model tiers
+
+Set with `model:` in each file under `claude/agents/`.
+
+| Tier | Agents |
+|---|---|
+| `haiku` | go-developer, java-developer, frontend-developer, go-wasm-developer, github-actions-engineer, test-engineer, git-expert |
+| `sonnet` | orchestrator, code-reviewer, security-reviewer, technical-writer, ux-ui-designer |
+| `opus` | software-architect |
+
+The orchestrator pin also sets the model of the main session.
+
 ## Differences from OpenCode
 
 | Topic | OpenCode | Claude Code |
@@ -30,7 +42,7 @@ Then start a new session. Re-run the same command to update. `CLAUDE_CONFIG_DIR`
 | Blocked built-ins | `general`, `explore`, `build`, `plan` | `general-purpose`, `Explore`, `Plan`, `claude` |
 | Leaf specialists | permission `deny` | `disallowedTools: Agent` |
 | Read-only reviewers | prompt rule | no `Edit`/`Write`/`NotebookEdit` |
-| Models | inherit session | inherit session |
+| Models | inherit session | pinned per agent (see [Model tiers](#model-tiers)) |
 | Instructions | `AGENTS.md` | `~/.claude/CLAUDE.md`; project `AGENTS.md` is read when the project has no `CLAUDE.md` |
 | `memory` skill | `memory` | `obsidian-memory` (`/memory` is a built-in command) |
 | Permissions | see `opencode.json` | secrets denied; `rm -rf`, `sudo`, force push ask |

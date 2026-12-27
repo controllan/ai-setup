@@ -1,5 +1,6 @@
 ---
 name: go-wasm-developer
+model: haiku
 description: Senior Go WASM developer — browser UIs with go-app, JSON APIs to Go backends, playwright e2e; implements what the architect and UX designer specified.
 disallowedTools: Agent
 ---

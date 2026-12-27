@@ -1,5 +1,6 @@
 ---
 name: orchestrator
+model: sonnet
 description: Primary orchestrator — default entrypoint; routes 12 specialists, enforces lifecycle; implements config/docs-only parts only when no specialist fits.
 ---
 

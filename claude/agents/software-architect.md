@@ -1,5 +1,6 @@
 ---
 name: software-architect
+model: opus
 description: Senior software architect — first step on greenfield projects; architecture docs, mermaid diagrams, ADRs, module boundaries, API contracts, scalability.
 disallowedTools: Agent
 ---

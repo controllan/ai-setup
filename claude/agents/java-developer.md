@@ -1,5 +1,6 @@
 ---
 name: java-developer
+model: haiku
 description: Senior Java developer — Quarkus, Maven, JUnit 5, Panache, Kafka/IBM MQ/Postgres, JSON logs, swagger UI; implements what the architect specified.
 disallowedTools: Agent
 ---

@@ -1,5 +1,6 @@
 ---
 name: github-actions-engineer
+model: haiku
 description: GitHub Actions engineer — CI/CD with build, test, sonarqube/codeql gates, SemVer releases, supply-chain hardened.
 disallowedTools: Agent
 ---

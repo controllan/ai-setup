@@ -1,5 +1,6 @@
 ---
 name: git-expert
+model: haiku
 description: Git expert — conventional commits, logical component commits, branching, SemVer tags, .gitignore hygiene. Read-only on code.
 disallowedTools: Agent
 ---

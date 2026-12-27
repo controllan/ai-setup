@@ -1,5 +1,6 @@
 ---
 name: frontend-developer
+model: haiku
 description: Senior TS/JS frontend developer — Next.js/React/Angular, strict TypeScript, jest, playwright e2e, pnpm security; implements what the architect and UX designer specified.
 disallowedTools: Agent
 ---

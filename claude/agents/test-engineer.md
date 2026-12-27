@@ -1,5 +1,6 @@
 ---
 name: test-engineer
+model: haiku
 description: Test engineer — defines test strategy; unit/integration/e2e (playwright) tests; fast, deterministic, no artificial delays; wires quality gates.
 disallowedTools: Agent
 ---
