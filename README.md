@@ -9,6 +9,7 @@ Complete AI development environment — **OpenCode 2 + Agents + Workflow Skills 
 | **OpenCode** | AI coding agent for the terminal | Homebrew |
 | **Pi** | Second harness (`pi-coding-agent`) — same agents, skills, caveman; `pi/` is the shared Pi config source | Homebrew |
 | **Antigravity CLI** | Third harness (`agy`) — same orchestrator + 12 specialists (Neon orchestrator via `inherit`, Helium subagents), 10 skills, caveman; `antigravity/` is the shared config source | Google Antigravity |
+| **Claude Code** | Fourth harness — same orchestrator + 12 specialists, 10 skills, caveman; global install from `claude/` ([guide](claude/README.md)) | Anthropic |
 | **Workflow skills** | brainstorming, writing-plans, visual-companion — vendored + adapted | Local skills |
 | **Caveman** | Token compression (cuts ~75% output) — trimmed skill + always-on `AGENTS.md` rules; dynamic plugin disabled on OpenCode 2 | Local skill |
 | **Memory** | Persistent agent memory via Obsidian | Local skill |
@@ -67,6 +68,14 @@ Google Antigravity CLI (`agy`) is supported via `antigravity/` — full guide in
 | Skills (`skills/*`) | `~/.gemini/config/skills/` (10 skills) |
 
 Model split: `orchestrator` uses `model: inherit` (your selected session model, e.g. **Gemini Neon (High)**); the 12 specialist subagents run on Google **Gemini Helium** tiers (`XHigh` for `software-architect`/`security-reviewer`, `High` for developers/`test-engineer`/`code-reviewer`, `Medium` for `technical-writer`/`ux-ui-designer`, `Low` for `git-expert`). Launch `agy` normally (rules enforce delegation via `AGENTS.md`) or `agy --agent orchestrator` for tool-enforced delegation (no direct file-write tools on the orchestrator).
+
+## Claude Code
+
+Supported via `claude/` — full guide and differences in [claude/README.md](claude/README.md). Global install (all projects):
+
+```bash
+bash claude/install.sh
+```
 
 ## Installation (Two Phases)
 

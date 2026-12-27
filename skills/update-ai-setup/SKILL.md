@@ -15,7 +15,9 @@ Refresh an existing ai-setup installation to the repo state. Every step is idemp
 
 ```bash
 OPENCODE_CONFIG="${OPENCODE_CONFIG_DIR:-$HOME/.config/opencode}"
-REPO_DIR="$(git rev-parse --show-toplevel 2>/dev/null || echo "$HOME/ai-setup")"
+REPO_DIR="$(git rev-parse --show-toplevel 2>/dev/null)"
+[ -f "$REPO_DIR/claude/install.sh" ] || REPO_DIR="$HOME/ai-setup"   # current project is not ai-setup
+[ -f "$REPO_DIR/claude/install.sh" ] || REPO_DIR="$HOME/workspace/ai-setup"
 PI_AGENT_DIR="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
 AGY_CONFIG="${AGY_CONFIG_DIR:-$HOME/.gemini/config}"
 ```
@@ -256,6 +258,18 @@ if command -v agy >/dev/null 2>&1 || [ -d "$AGY_CONFIG" ]; then
            "$AGY_CONFIG/skills/visual-companion/scripts/stop-server.sh"
 fi
 ```
+
+### 7c. Claude Code (when installed)
+
+Source of truth: `claude/` + `skills/`. Global, idempotent; run it even when step 1b says verify-only:
+
+```bash
+if command -v claude >/dev/null 2>&1 || [ -d "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" ]; then
+  bash "$REPO_DIR/claude/install.sh"
+fi
+```
+
+A `WARN` about `CLAUDE.md` means the user owns that file: report it, do not overwrite.
 
 ### 8. AGENTS.md routing guardrail
 

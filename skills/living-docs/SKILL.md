@@ -1,6 +1,7 @@
 ---
 name: living-docs
-description: Use when creating or restructuring project documentation, when a repo's AGENTS.md grows into a mega-file, when setting up docs for a new repo, or whenever a change must keep docs in sync. Router pattern: slim AGENTS.md index over focused docs/*.md topics, a state/changelog doc, and update-the-routed-doc rules tied to each change.
+description: >
+  Use when creating or restructuring project documentation, when a repo's AGENTS.md grows into a mega-file, when setting up docs for a new repo, or whenever a change must keep docs in sync. Router pattern: slim AGENTS.md index over focused docs/*.md topics, a state/changelog doc, and update-the-routed-doc rules tied to each change.
 ---
 
 # Living Docs (Router Pattern)
