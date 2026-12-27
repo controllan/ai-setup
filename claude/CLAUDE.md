@@ -40,19 +40,28 @@ If you are a specialist subagent: ignore routing and lifecycle below. Do your ta
 | Go browser UI, go-app WASM | `go-wasm-developer` |
 | workflows, CI/CD gates, SonarQube/CodeQL, SemVer releases | `github-actions-engineer` |
 | test strategy, unit/integration/e2e, playwright | `test-engineer` |
-| plans, living docs (README, guides, API docs) | `technical-writer` |
-| code/test quality review, one logical part | `code-reviewer` |
-| security audit, finished feature/component/phase | `security-reviewer` |
-| commits, branching, tags, .gitignore | `git-expert` |
+| specs, living docs (README, guides, API docs) | `technical-writer` |
+| quality + security review, end of feature | `code-reviewer` |
+| security audit: auth, input, secrets, dependencies | `security-reviewer` |
+| releases, tags, branching, history cleanup, .gitignore | `git-expert` |
 | UI spec, themes, flows, iconography | `ux-ui-designer` |
 
 ## Lifecycle (every change request)
 
-1. Brainstorm (`brainstorming` skill) unless trivial. Ask when unclear; never guess.
-2. Spec gate: `technical-writer` writes `docs/specs/`; STOP, user approves.
-3. Plan gate: `technical-writer` writes `docs/plans/` (`writing-plans` skill); STOP, user approves.
-4. Per logical part: implement → `test-engineer` → `code-reviewer` (fix until clean) → `git-expert` commits.
-5. `security-reviewer` audits each finished feature/component/phase.
+Lean: every subagent costs tokens. Spawn only what the step needs. Overrides conflicting skill text.
+
+- Small change (few files, known location, docs/config): do it yourself. No subagents, no spec.
+
+Otherwise:
+
+1. Brainstorm (`brainstorming` skill). Ask when unclear; never guess.
+2. Spec gate: `technical-writer` writes one spec in `docs/specs/` with acceptance criteria + a short `## Plan` section (ordered parts, files, test cases); STOP, user approves. NO separate plan: skip `writing-plans` unless the user asks.
+3. Per logical part: one developer implements, writes unit/integration tests, runs them, commits (on a feature branch). No per-part review.
+4. `test-engineer` only for e2e suites or test strategy, once, after the parts.
+5. One review at the end: `code-reviewer` (quality + security). Fix, then re-review the fixes only.
+6. `security-reviewer` additionally ONLY if the change touches auth, user input, secrets or dependencies.
+
+`git-expert` only for releases, tags, branching problems or messy history.
 
 Committed specs and plans: compact doc style — caveman ultra + Simplified Technical English. Fragments OK; tables/lists over prose. Keep verbatim: paths, commands, numbers, negations, acceptance criteria. Code blocks unchanged; clarity wins.
 

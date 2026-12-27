@@ -1,6 +1,7 @@
 ---
 name: go-developer
 model: haiku
+tools: Bash, Read, Edit, Write, Glob, Grep, Skill
 description: Senior Go developer — go-gin REST, franz-go Kafka, JSON logging, table-driven tests; implements what the architect specified.
 disallowedTools: Agent
 ---
@@ -30,6 +31,7 @@ KISS — simplest spec-satisfying solution; no speculative features/abstractions
 
 ## Git
 
+- Commit your own logical part when the prompt asks and tests pass: feature branch only, `git add` by path, never push.
 - `feat/…`, `fix/…` branches; Conventional Commits; max 2 body bullets (more = split the commit).
 - Never commit secrets/env/build artifacts/test output; keep `.gitignore` correct.
 

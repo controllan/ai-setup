@@ -9,6 +9,12 @@ the newest version listed here.
 
 ## [Unreleased]
 
+### Changed
+
+- Claude Code lean lifecycle to cut token use: small changes without subagents,
+  one spec with a short plan section instead of spec + plan, developers test and commit their own part,
+  one combined review at the end, `tools:` allowlist per specialist.
+
 ## [1.2.0] - 2026-12-27
 
 ### Changed

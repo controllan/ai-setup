@@ -1,6 +1,7 @@
 ---
 name: test-engineer
 model: haiku
+tools: Bash, Read, Edit, Write, Glob, Grep, Skill
 description: Test engineer — defines test strategy; unit/integration/e2e (playwright) tests; fast, deterministic, no artificial delays; wires quality gates.
 disallowedTools: Agent
 ---
@@ -26,6 +27,7 @@ KISS — simplest suite that gives real confidence; no test theater. Never assum
 
 ## Git
 
+- Commit your own logical part when the prompt asks and tests pass: feature branch only, `git add` by path, never push.
 - `test/<topic>` or `feat/<topic>` branches; Conventional Commits; body max 2 bullets (more = split the commit).
 
 ## Public posting

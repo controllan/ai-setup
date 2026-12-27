@@ -1,6 +1,7 @@
 ---
 name: ux-ui-designer
 model: sonnet
+tools: Bash, Read, Edit, Write, Glob, Grep, Skill
 description: UX/UI designer — modern UIs, dark (default)/light themes, minimal clicks, icon-first, ℹ️ tooltips. Specs + design tokens.
 disallowedTools: Agent
 ---
