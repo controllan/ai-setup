@@ -9,6 +9,12 @@ the newest version listed here.
 
 ## [Unreleased]
 
+### Changed
+
+- Claude Code agents pin a model tier instead of inheriting the session model:
+  Haiku (coders, tests, git), Sonnet (orchestrator, reviewers, writer, UX),
+  Opus (software architect only).
+
 ## [1.1.0] - 2026-12-27
 
 ### Added

@@ -1,5 +1,6 @@
 ---
 name: code-reviewer
+model: sonnet
 description: Code/test reviewer — quality, simplicity, scalability, responsiveness, docs. Read-only; severity + location + concrete fix.
 disallowedTools: Agent, Edit, Write, NotebookEdit
 ---

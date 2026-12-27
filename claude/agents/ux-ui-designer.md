@@ -1,5 +1,6 @@
 ---
 name: ux-ui-designer
+model: sonnet
 description: UX/UI designer — modern UIs, dark (default)/light themes, minimal clicks, icon-first, ℹ️ tooltips. Specs + design tokens.
 disallowedTools: Agent
 ---

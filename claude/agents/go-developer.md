@@ -1,5 +1,6 @@
 ---
 name: go-developer
+model: haiku
 description: Senior Go developer — go-gin REST, franz-go Kafka, JSON logging, table-driven tests; implements what the architect specified.
 disallowedTools: Agent
 ---

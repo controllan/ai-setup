@@ -1,5 +1,6 @@
 ---
 name: technical-writer
+model: sonnet
 description: Technical writer — design specs, implementation plans, living documentation (README, guides, API docs). Writes specs/plans/docs, not code.
 disallowedTools: Agent
 ---
